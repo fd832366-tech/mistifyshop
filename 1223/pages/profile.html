@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - Mistify Shop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Уведомление -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-cog logo-cog"></i>
+                        Mistify | Shop
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="../index.html" class="btn btn-back">
+                        <i class="fas fa-arrow-left"></i> На главную
+                    </a>
+                    <a href="orders.html" class="btn btn-secondary">
+                        <i class="fas fa-shopping-bag"></i> Мои заказы
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="profile-header">
+        <div class="container">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1 id="profileUsername">Имя пользователя</h1>
+            <p id="profileEmail">email@example.com</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <h3 id="ordersCount">0</h3>
+                <p>Всего заказов</p>
+            </div>
+            <div class="profile-stat">
+                <h3 id="totalSpent">0 zł</h3>
+                <p>Всего потрачено</p>
+            </div>
+            <div class="profile-stat">
+                <h3 id="memberSince">2024</h3>
+                <p>С нами с</p>
+            </div>
+        </div>
+
+        <section class="order-history">
+            <h2>Последние заказы</h2>
+            <div id="recentOrders">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Загрузка заказов...</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 20px;">
+                <a href="orders.html" class="btn btn-outline">Все заказы</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - Mistify Shop</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Шапка админки -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-header-inner">
+                <div class="admin-logo">
+                    <a href="../index.html">
+                        <i class="fas fa-cog"></i>
+                        Mistify | Панель управления
+                    </a>
+                </div>
+                <nav class="admin-nav">
+                    <a href="../index.html" class="btn btn-back">
+                        <i class="fas fa-arrow-left"></i> Вернуться на сайт
+                    </a>
+                    <button class="btn btn-logout" onclick="adminLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="admin-main">
+        <div class="container">
+            <h1 class="admin-title">Панель управления магазином</h1>
+            
+            <!-- Статистика -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="productsCount">0</h3>
+                        <p>Товаров в магазине</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="ordersCount">0</h3>
+                        <p>Всего заказов</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="revenueCount">0 zł</h3>
+                        <p>Общая выручка</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управление товарами -->
+            <section class="admin-section">
+                <h2><i class="fas fa-boxes"></i> Управление товарами</h2>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" onclick="showProductForm()">
+                        <i class="fas fa-plus"></i> Добавить новый товар
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadProductsList()">
+                        <i class="fas fa-sync"></i> Обновить список
+                    </button>
+                </div>
+
+                <!-- Форма товара -->
+                <div class="product-form" id="productForm" style="display: none;">
+                    <h3 id="formTitle"><i class="fas fa-edit"></i> Добавить товар</h3>
+                    <form id="productFormElement">
+                        <input type="hidden" id="productId">
+                        <div class="form-group">
+                            <label>Название товара:</label>
+                            <input type="text" id="productName" placeholder="Например: ELF LIQ - Арктическая ягода" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание вкуса:</label>
+                            <textarea id="productDescription" placeholder="Описание вкуса и характеристик" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Цена (zł):</label>
+                                <input type="number" id="productPrice" step="0.01" placeholder="45.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Крепость (mg):</label>
+                                <input type="text" id="productStrength" placeholder="3mg или 6mg" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ссылка на изображение:</label>
+                            <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Сохранить товар
+                            </button>
+                            <button type="button" class="btn btn-cancel" onclick="hideProductForm()">
+                                <i class="fas fa-times"></i> Отмена
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Список товаров -->
+                <div class="products-list" id="productsList">
+                    <div class="loading">Загрузка списка товаров...</div>
+                </div>
+            </section>
+
+            <!-- Управление заказами -->
+            <section class="admin-section">
+                <h2><i class="fas fa-clipboard-list"></i> Последние заказы</h2>
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" onclick="loadOrdersList()">
+                        <i class="fas fa-sync"></i> Обновить заказы
+                    </button>
+                </div>
+                <div class="orders-list" id="ordersList">
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-check"></i>
+                        <p>Заказов пока нет</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Настройки -->
+            <section class="admin-section">
+                <h2><i class="fas fa-cogs"></i> Настройки магазина</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <h4>Телеграм менеджера</h4>
+                        <input type="text" id="managerTelegram" value="@smurfhard" class="setting-input">
+                        <button class="btn btn-small" onclick="saveSetting('managerTelegram')">Сохранить</button>
+                    </div>
+                    <div class="setting-item">
+                        <h4>Регион доставки</h4>
+                        <input type="text" id="deliveryRegion" value="Великопольское воеводство" class="setting-input">
+                        <button class="btn btn-small" onclick="saveSetting('deliveryRegion')">Сохранить</button>
+                    </div>
+                </div>
+            </section>
+            <!-- Управление пользователями (только для админов) -->
+<section class="admin-section" id="usersSection" style="display: none;">
+    <h2><i class="fas fa-users-cog"></i> Управление пользователями</h2>
+    <div class="admin-actions">
+        <button class="btn btn-primary" onclick="showUserForm()">
+            <i class="fas fa-user-plus"></i> Добавить пользователя
+        </button>
+    </div>
+
+    <!-- Форма пользователя -->
+    <div class="user-form" id="userForm" style="display: none;">
+        <h3 id="userFormTitle"><i class="fas fa-edit"></i> Добавить пользователя</h3>
+        <form id="userFormElement">
+            <input type="hidden" id="userId">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Логин:</label>
+                    <input type="text" id="userUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+            </div>
+            <div class="form-group">
+    <label>Роль:</label>
+    <select id="userRole" required>
+        <option value="customer">Покупатель</option>
+        <option value="manager">Менеджер</option>
+        <option value="admin">Администратор</option>
+    </select>
+</div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <button type="button" class="btn btn-cancel" onclick="hideUserForm()">
+                    <i class="fas fa-times"></i> Отмена
+                </button>
+            </div>
+            
+        </form>
+    </div>
+
+    <!-- Список пользователей -->
+    <div class="users-list" id="usersList">
+        <div class="loading">Загрузка пользователей...</div>
+    </div>
+</section>
+        </div>
+    </main>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

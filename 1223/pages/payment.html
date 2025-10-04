@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата заказа - Mistify Shop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/payment.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Уведомление -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-cog logo-cog"></i>
+                        Mistify | Shop
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="cart.html" class="btn btn-back">
+                        <i class="fas fa-arrow-left"></i> Вернуться в корзину
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 0;">
+        <h1>Оформление заказа</h1>
+        
+        <div class="checkout-process">
+            <div class="checkout-steps">
+                <div class="step active">1. Корзина</div>
+                <div class="step active">2. Данные получателя</div>
+                <div class="step">3. Оплата</div>
+                <div class="step">4. Подтверждение</div>
+            </div>
+
+            <div class="checkout-content">
+                <div class="order-summary">
+                    <h3>Ваш заказ</h3>
+                    <div id="orderItems"></div>
+                    <div class="order-total">
+                        <strong>Итого: <span id="orderTotal">0 zł</span></strong>
+                    </div>
+                </div>
+
+                <form class="checkout-form" id="checkoutForm">
+                    <h3>Данные для доставки</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Имя и фамилия *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Адрес доставки *</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Комментарий к заказу</label>
+                        <textarea id="comment" rows="2"></textarea>
+                    </div>
+
+                    <h3>Способ оплаты</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment('card')">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Банковская карта</span>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('blik')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>BLIK</span>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('cash')">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Наличные при получении</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 30px;">
+                        <i class="fas fa-lock"></i> Перейти к оплате
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/payment.js"></script>
+</body>
+</html>

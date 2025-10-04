@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Mistify Shop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-cog logo-cog"></i>
+                        Mistify | Shop
+                    </a>
+                </div>
+                <a href="../index.html" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i> На главную
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 0;">
+        <h1>Контакты</h1>
+        
+        <div class="contacts-page">
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>Telegram для заказов</h3>
+                    <p>Основной канал связи для оформления заказов и консультаций</p>
+                    <a href="https://t.me/smurfhard" target="_blank" class="btn btn-telegram">
+                        <i class="fab fa-telegram"></i> @smurfhard
+                    </a>
+                    <p class="response-time">Ответ в течение 15 минут</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Техническая поддержка</h3>
+                    <p>Помощь с сайтом, аккаунтом и технические вопросы</p>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@mistify.pl</span>
+                    </div>
+                    <p class="response-time">Ответ в течение 1 часа</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Магазин</h3>
+                    <p>Великопольское воеводство</p>
+                    <div class="contact-info">
+                        <i class="fas fa-truck"></i>
+                        <span>Доставка InPost по всему региону</span>
+                    </div>
+                    <div class="working-hours">
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт: 9:00-18:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-section">
+                <h2>Напишите нам</h2>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ваше имя *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Тема сообщения *</label>
+                        <select id="contactSubject" required>
+                            <option value="">Выберите тему</option>
+                            <option value="order">Вопрос по заказу</option>
+                            <option value="product">Вопрос о товаре</option>
+                            <option value="delivery">Доставка</option>
+                            <option value="technical">Техническая проблема</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Сообщение *</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/contacts.js"></script>
+</body>
+</html>

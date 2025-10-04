@@ -1,0 +1,1035 @@
+/* Базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    line-height: 1.6;
+    color: #d9d9d9;
+    background: #1a1a1a;
+    background-image: 
+        radial-gradient(circle at 25% 25%, #2a2a2a 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, #2a2a2a 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Стимпанк текстуры и элементы */
+.brass-texture {
+    background: linear-gradient(45deg, #b8860b, #daa520, #b8860b);
+    background-size: 200% 200%;
+    animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gear-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.gear {
+    position: absolute;
+    font-size: 8rem;
+    color: #daa520;
+    opacity: 0.3;
+}
+
+.gear-1 {
+    top: 10%;
+    left: 10%;
+    animation: rotate 20s linear infinite;
+}
+
+.gear-2 {
+    top: 60%;
+    right: 15%;
+    animation: rotate 15s linear infinite reverse;
+}
+
+.gear-3 {
+    bottom: 20%;
+    left: 20%;
+    animation: rotate 25s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Верхняя плашка */
+.top-bar {
+    background: linear-gradient(90deg, #2c1b05, #5a3921, #2c1b05);
+    color: #daa520;
+    padding: 8px 0;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 2px solid #8b5a2b;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.top-bar i {
+    margin-right: 8px;
+}
+
+/* Шапка */
+.header {
+    background: rgba(26, 26, 26, 0.95);
+    border-bottom: 3px solid #8b5a2b;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo a {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #daa520;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.logo-cog {
+    font-size: 20px;
+    animation: rotate 10s linear infinite;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #d9d9d9;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+
+.nav a:hover {
+    color: #daa520;
+    border-color: #8b5a2b;
+    background: rgba(139, 90, 43, 0.1);
+}
+
+.nav a i {
+    margin-right: 8px;
+    color: #daa520;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+}
+
+.cart-icon {
+    position: relative;
+    color: #daa520;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 10px;
+    border: 2px solid #8b5a2b;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.cart-icon:hover {
+    background: #8b5a2b;
+    color: #1a1a1a;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #daa520;
+    color: #1a1a1a;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Главный баннер */
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, #2c1b05 0%, #5a3921 50%, #2c1b05 100%);
+    color: #daa520;
+    padding: 100px 0;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 3px solid #8b5a2b;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #d9d9d9;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 35px;
+    background: linear-gradient(45deg, #8b5a2b, #daa520);
+    color: #1a1a1a;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(255,215,0,0.3);
+    box-shadow: 0 4px 15px rgba(139, 90, 43, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 90, 43, 0.6);
+}
+
+/* Преимущества */
+.features {
+    padding: 80px 0;
+    background: rgba(26, 26, 26, 0.8);
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+    color: #daa520;
+    font-family: 'Playfair Display', serif;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 40px 30px;
+    background: rgba(43, 43, 43, 0.8);
+    border: 2px solid #8b5a2b;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 90, 43, 0.3);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: #daa520;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #2c1b05, #5a3921);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    border: 2px solid #8b5a2b;
+}
+
+.feature-item h3 {
+    margin-bottom: 15px;
+    color: #daa520;
+    font-size: 1.4rem;
+}
+
+.feature-item p {
+    color: #d9d9d9;
+    line-height: 1.6;
+}
+
+/* Каталог товаров */
+.products {
+    padding: 80px 0;
+    background: rgba(43, 43, 43, 0.8);
+}
+
+.products h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+    color: #daa520;
+    font-family: 'Playfair Display', serif;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: rgba(26, 26, 26, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    border: 2px solid #8b5a2b;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 90, 43, 0.4);
+}
+
+.product-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.btn-quickview {
+    padding: 12px 20px;
+    background: #daa520;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-quickview:hover {
+    background: #ffd700;
+}
+
+.product-info {
+    padding: 25px;
+}
+
+.product-info h3 {
+    margin-bottom: 12px;
+    color: #daa520;
+    font-size: 1.3rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.product-desc {
+    color: #b8b8b8;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    font-weight: bold;
+    color: #daa520;
+    font-size: 1.4rem;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.product-nic {
+    font-size: 12px;
+    color: #8b5a2b;
+    background: rgba(139, 90, 43, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 2px solid #daa520;
+}
+
+.btn-add-to-cart {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    color: #1a1a1a;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-add-to-cart:hover {
+    background: linear-gradient(45deg, #219a52, #27ae60);
+    transform: translateY(-2px);
+}
+
+/* Секция доставки */
+.delivery {
+    padding: 80px 0;
+    background: rgba(26, 26, 26, 0.8);
+}
+
+.delivery h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+    color: #daa520;
+    font-family: 'Playfair Display', serif;
+}
+
+.delivery-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.delivery-item {
+    background: rgba(43, 43, 43, 0.8);
+    padding: 40px 30px;
+    border: 2px solid #8b5a2b;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.delivery-icon {
+    font-size: 3rem;
+    color: #daa520;
+    margin-bottom: 20px;
+}
+
+.delivery-item h3 {
+    color: #daa520;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.delivery-item p {
+    color: #d9d9d9;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.payment-list {
+    list-style: none;
+    text-align: left;
+}
+
+.payment-list li {
+    color: #d9d9d9;
+    margin-bottom: 10px;
+    padding: 12px;
+    background: rgba(139, 90, 43, 0.2);
+    border-radius: 5px;
+    border-left: 3px solid #daa520;
+}
+
+.payment-list i {
+    color: #daa520;
+    margin-right: 10px;
+    width: 20px;
+}
+
+/* Секция контактов */
+.contacts {
+    padding: 80px 0;
+    background: rgba(43, 43, 43, 0.8);
+}
+
+.contacts h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+    color: #daa520;
+    font-family: 'Playfair Display', serif;
+}
+
+.contacts-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.contact-item {
+    background: rgba(26, 26, 26, 0.8);
+    padding: 40px 30px;
+    border: 2px solid #8b5a2b;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.contact-icon {
+    font-size: 3rem;
+    color: #daa520;
+    margin-bottom: 20px;
+}
+
+.contact-item h3 {
+    color: #daa520;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.contact-item p {
+    color: #d9d9d9;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.btn-telegram {
+    background: linear-gradient(45deg, #0088cc, #00a8ff);
+    color: white;
+    margin: 20px 0;
+    border: none;
+}
+
+.btn-telegram:hover {
+    background: linear-gradient(45deg, #006da3, #0088cc);
+    transform: translateY(-2px);
+}
+
+.contact-note {
+    font-size: 0.9rem;
+    color: #8b5a2b !important;
+    font-style: italic;
+}
+
+/* Футер */
+.footer {
+    background: linear-gradient(180deg, #2c1b05, #1a1a1a);
+    color: #d9d9d9;
+    padding: 60px 0 30px;
+    border-top: 3px solid #8b5a2b;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    margin-bottom: 20px;
+    color: #daa520;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+}
+
+.footer-section p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-section a {
+    color: #daa520;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #ffd700;
+}
+
+.footer-section i {
+    color: #daa520;
+    width: 20px;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    font-size: 2rem;
+}
+
+.payment-methods i {
+    color: #daa520;
+    transition: color 0.3s ease;
+}
+
+.payment-methods i:hover {
+    color: #ffd700;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #5a3921;
+    color: #8b5a2b;
+}
+
+/* Модальное окно корзины */
+.cart-modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.cart-content {
+    background: linear-gradient(135deg, #2c1b05 0%, #5a3921 100%);
+    margin: 5% auto;
+    padding: 0;
+    border: 3px solid #8b5a2b;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.cart-header {
+    background: #5a3921;
+    padding: 20px;
+    border-bottom: 2px solid #8b5a2b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    color: #daa520;
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    color: #daa520;
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-cart:hover {
+    color: #ffd700;
+}
+
+.cart-items {
+    padding: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #5a3921;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    color: #daa520;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cart-item-price {
+    color: #d9d9d9;
+    font-size: 0.9rem;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    background: #8b5a2b;
+    border: none;
+    color: #1a1a1a;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.quantity-btn:hover {
+    background: #daa520;
+}
+
+.cart-item-quantity {
+    color: #daa520;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
+}
+
+.remove-from-cart {
+    background: #8b5a2b;
+    border: none;
+    color: #1a1a1a;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.remove-from-cart:hover {
+    background: #daa520;
+}
+
+.empty-cart {
+    text-align: center;
+    color: #8b5a2b;
+    padding: 40px 0;
+    font-style: italic;
+}
+
+.cart-total {
+    padding: 20px;
+    background: #5a3921;
+    text-align: center;
+    border-top: 2px solid #8b5a2b;
+    color: #daa520;
+    font-size: 1.2rem;
+}
+
+.btn-checkout {
+    width: calc(100% - 40px);
+    margin: 20px;
+    text-align: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+}
+
+.btn-checkout:hover {
+    background: linear-gradient(45deg, #219a52, #27ae60);
+}
+
+/* Загрузка */
+.loading {
+    text-align: center;
+    padding: 60px 0;
+    color: #daa520;
+    font-size: 1.2rem;
+    grid-column: 1 / -1;
+}
+
+.loading a {
+    color: #daa520;
+    text-decoration: none;
+}
+
+.loading a:hover {
+    color: #ffd700;
+}
+
+/* Анимация добавления в корзину */
+@keyframes addToCart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.added-to-cart {
+    animation: addToCart 0.3s ease;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .features-grid,
+    .product-grid,
+    .footer-content,
+    .delivery-content,
+    .contacts-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .delivery-item,
+    .contact-item {
+        padding: 30px 20px;
+    }
+    
+    .payment-list {
+        text-align: center;
+    }
+    
+    .gear {
+        font-size: 5rem;
+    }
+    
+    .cart-content {
+        margin: 10% auto;
+        width: 95%;
+    }
+/* Мини-игра */
+.mini-game {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.game-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #8b5a2b, #daa520);
+    border: 2px solid #5a3921;
+    color: #1a1a1a;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(139, 90, 43, 0.6);
+    transition: all 0.3s ease;
+}
+
+.game-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(139, 90, 43, 0.8);
+}
+
+.game-container {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 300px;
+    background: linear-gradient(135deg, #2c1b05 0%, #5a3921 100%);
+    border: 3px solid #8b5a2b;
+    border-radius: 15px;
+    padding: 0;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.game-container.show {
+    display: block;
+    animation: gameSlide 0.3s ease;
+}
+
+@keyframes gameSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-header {
+    background: #5a3921;
+    padding: 15px;
+    border-bottom: 2px solid #8b5a2b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-header h3 {
+    color: #daa520;
+    margin: 0;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.game-close {
+    background: none;
+    border: none;
+    color: #daa520;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.game-close:hover {
+    color: #ffd700;
+}
+
+.game-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.game-score {
+    color: #daa520;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.game-area {
+    width: 100%;
+    height: 200px;
+    background: rgba(26, 26, 26, 0.8);
+    border: 2px solid #8b5a2b;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.gear-player {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    transition: transform 0.1s ease;
+    z-index: 10;
+}
+
+.falling-gear {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 3s linear infinite;
+    z-index: 5;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    to {
+        transform: translateY(200px) rotate(360deg);
+    }
+}
+
+.gear-caught {
+    animation: caught 0.5s ease forwards;
+}
+
+@keyframes caught {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px; /* или твоя высота */
+    transition: top 0.3s ease-in-out;
+    z-index: 1000;
+}

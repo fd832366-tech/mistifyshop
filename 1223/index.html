@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistify | Shop - Магазин жидкостей Elf Liq</title>
+    <meta name="description" content="Mistify Shop - магазин жидкостей Elf Liq в Великопольском воеводстве">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Уведомление о статусе -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <!-- Верхняя плашка -->
+    <div class="top-bar">
+        <div class="container">
+            <p><i class="fas fa-cogs"></i> Доставка InPost по территории Великопольского воеводства</p>
+            <span id="onlineStatus" class="online-status">
+                <i class="fas fa-wifi"></i> <span id="onlineCount">0</span> онлайн
+            </span>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-cog logo-cog"></i>
+                        Mistify | Shop
+                        <i class="fas fa-cog logo-cog"></i>
+                    </a>
+                </div>
+                
+                <!-- Навигация -->
+                <nav class="nav">
+                    <ul>
+                        <li><a href="#" onclick="scrollToTop()"><i class="fas fa-home"></i> Главная</a></li>
+                        <li><a href="#catalog"><i class="fas fa-box-open"></i> Каталог</a></li>
+                        <li><a href="#delivery"><i class="fas fa-truck"></i> Доставка</a></li>
+                        <li><a href="#contacts"><i class="fas fa-phone"></i> Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <div class="user-menu" id="userMenu">
+                        <a href="pages/login.html" class="user-icon" id="userIcon" title="Войти в аккаунт">
+                            <i class="fas fa-user"></i>
+                        </a>
+                        <div class="user-dropdown" id="userDropdown" style="display: none;">
+                            <div class="user-info">
+                                <strong id="dropdownUsername">Имя пользователя</strong>
+                                <span id="dropdownRole" class="user-role">customer</span>
+                            </div>
+                            <a href="pages/profile.html" class="dropdown-item"><i class="fas fa-user-circle"></i> Профиль</a>
+                            <a href="pages/orders.html" class="dropdown-item"><i class="fas fa-shopping-bag"></i> Мои заказы</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item logout-btn" onclick="userLogout()"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                        </div>
+                    </div>
+                    <a href="#" class="cart-icon" id="cartButton">
+                        <i class="fas fa-shopping-cart"></i> 
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Корзина -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Корзина</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">Корзина пуста</div>
+            </div>
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> zł</strong>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-checkout" onclick="proceedToCheckout()">Оформить заказ</button>
+                <button class="btn btn-clear" onclick="clearCart()">Очистить корзину</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="gear-background">
+            <div class="gear gear-1"><i class="fas fa-cog"></i></div>
+            <div class="gear gear-2"><i class="fas fa-cog"></i></div>
+            <div class="gear gear-3"><i class="fas fa-cog"></i></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Elf Liq</h1>
+                <p>Широкий ассортимент жидкостей с доставкой InPost по вашему региону</p>
+                
+                <!-- Hero Actions -->
+                <div class="hero-actions">
+                    <a href="#catalog" class="btn btn-primary">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        Смотреть каталог
+                    </a>
+                    <a href="pages/register.html" class="btn btn-secondary">
+                        <i class="fas fa-user-plus"></i>
+                        Создать аккаунт
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <h2>Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставляем заказы InPost по воеводству в течение 1-2 дней</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3>Гарантия качества</h3>
+                    <p>Все товары проверены и соответствуют описанию</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3>Выгодные цены</h3>
+                    <p>Регулярные акции и специальные предложения</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Безопасная оплата</h3>
+                    <p>Защищенные платежи и конфиденциальность данных</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Каталог жидкостей Elf Liq</h2>
+                <div class="catalog-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Поиск товаров...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <select id="sortSelect" onchange="loadProducts()">
+                        <option value="name">По названию</option>
+                        <option value="price">По цене (возр.)</option>
+                        <option value="price_desc">По цене (убыв.)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Загрузка каталога...</p>
+                </div>
+            </div>
+            <div class="load-more" id="loadMore" style="display: none;">
+                <button class="btn btn-secondary" onclick="loadMoreProducts()">
+                    <i class="fas fa-plus"></i> Показать еще
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Акции -->
+    <section class="promo">
+        <div class="container">
+            <h2>Специальные предложения</h2>
+            <div class="promo-grid" id="promoGrid">
+                <div class="promo-card">
+                    <div class="promo-badge">Акция</div>
+                    <h3>Приветственная скидка</h3>
+                    <p>10% скидка на первый заказ для новых клиентов</p>
+                    <span class="promo-code">WELCOME10</span>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-badge">Выгодно</div>
+                    <h3>Бесплатная доставка</h3>
+                    <p>При заказе от 200 zł - доставка за наш счет</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Доставка -->
+    <section id="delivery" class="delivery">
+        <div class="container">
+            <h2>Доставка и оплата</h2>
+            <div class="delivery-content">
+                <div class="delivery-item">
+                    <div class="delivery-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Доставка InPost</h3>
+                    <p>Доставка осуществляется через службу InPost</p>
+                    <p><strong>Стоимость доставки: за счет клиента</strong></p>
+                    <p>Срок доставки: 1-2 рабочих дня</p>
+                    <div class="delivery-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Отслеживание заказа доступно в личном кабинете</span>
+                    </div>
+                </div>
+                <div class="delivery-item">
+                    <div class="delivery-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Способы оплаты</h3>
+                    <ul class="payment-list">
+                        <li><i class="fas fa-mobile-alt"></i> BLIK перевод на номер</li>
+                        <li><i class="fas fa-credit-card"></i> Украинские карты</li>
+                        <li><i class="fas fa-money-bill-wave"></i> Наличные (при самовывозе)</li>
+                    </ul>
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>Все платежи защищены</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews">
+        <div class="container">
+            <h2>Отзывы покупателей</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">Анна К.</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p>"Быстрая доставка, отличное качество жидкостей. Буду заказывать еще!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">Максим П.</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p>"Удобный сайт, хороший ассортимент. Менеджер помог с выбором."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contacts-content">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>Telegram для заказов</h3>
+                    <p>Свяжитесь для оформления заказа и консультаций</p>
+                    <a href="https://t.me/smurfhard" target="_blank" class="btn btn-telegram">
+                        <i class="fab fa-telegram"></i>
+                        @smurfhard
+                    </a>
+                    <p class="contact-note">Менеджер по заказам</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Магазин</h3>
+                    <p>Великопольское воеводство</p>
+                    <p>Доставка InPost по всему региону</p>
+                    <div class="working-hours">
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт: 9:00-18:00</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Поддержка</h3>
+                    <p>Помощь с заказом и технические вопросы</p>
+                    <div class="support-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@mistify.pl</span>
+                    </div>
+                    <div class="response-time">
+                        <i class="fas fa-bolt"></i>
+                        <span>Ответ в течение 1 часа</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mistify Shop</h3>
+                    <p>Магазин жидкостей Elf Liq<br>Великопольское воеводство</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Заказы</h3>
+                    <p>
+                        <i class="fab fa-telegram"></i> 
+                        <a href="https://t.me/smurfhard" target="_blank">@smurfhard</a>
+                    </p>
+                    <p>Telegram для оформления заказов</p>
+                    <a href="pages/faq.html" class="footer-link">Частые вопросы</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Способы оплаты</h3>
+                    <div class="payment-methods">
+                        <i class="fas fa-mobile-alt" title="BLIK"></i>
+                        <i class="fas fa-credit-card" title="Украинские карты"></i>
+                        <i class="fas fa-money-bill-wave" title="Наличные"></i>
+                    </div>
+                    <div class="security-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Безопасные платежи</span>
+                    </div>
+                </div>
+                
+                <!-- Информация -->
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <a href="pages/delivery.html" class="footer-link">Доставка и оплата</a>
+                    <a href="pages/returns.html" class="footer-link">Возврат и обмен</a>
+                    <a href="pages/privacy.html" class="footer-link">Политика конфиденциальности</a>
+                    <a href="pages/faq.html" class="footer-link">Частые вопросы</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mistify Shop | Доставка InPost | Заказы: @smurfhard</p>
+                <div class="tech-info">
+                    <span id="serverStatus" class="status-offline">
+                        <i class="fas fa-circle"></i> Сервер offline
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
